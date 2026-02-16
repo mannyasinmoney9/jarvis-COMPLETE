@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-void-950 text-white font-display antialiased;
+  }
+  
+  /* 🤖 CUSTOM ROBOTIC CURSOR FOR PC USERS ONLY */
+  @media (pointer: fine) {
+    * {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2322c8ef" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6M1 12h6m6 0h6"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 2"/></svg>') 12 12, auto;
+    }
+    
+    a, button, [role="button"], input[type="submit"], input[type="button"] {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%2322c8ef"><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="8" fill="none" stroke="%2322c8ef" stroke-width="2" stroke-dasharray="3 3"/></svg>') 12 12, pointer;
+    }
+    
+    input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><line x1="10" y1="0" x2="10" y2="20" stroke="%2322c8ef" stroke-width="2"/></svg>') 10 10, text;
+    }
+  }
+  
+  /* 📱 MAXIMUM IPHONE/ANDROID RESPONSIVENESS */
+  @supports (padding: max(0px)) {
+    .safe-top { padding-top: max(1rem, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    .safe-left { padding-left: max(1rem, env(safe-area-inset-left)); }
+    .safe-right { padding-right: max(1rem, env(safe-area-inset-right)); }
+  }
+}
+
+@layer components {
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-void-950;
+    border-left: 1px solid rgba(34, 200, 239, 0.1);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-cyber-600 to-cyber-700 rounded-full;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply from-cyber-500 to-cyber-600;
+  }
+  
+  /* Glow Effects */
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(94, 225, 250, 0.3);
+  }
+  
+  .glow-neon {
+    box-shadow: 0 0 20px rgba(142, 255, 80, 0.3);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyber-300 via-neon-400 to-cyber-400 bg-clip-text text-transparent;
+  }
+  
+  /* Card Styles */
+  .card-glow {
+    @apply bg-void-900/50 backdrop-blur-xl border border-cyber-900/30 rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+  }
+  
+  .card-glow:hover {
+    @apply border-cyber-700/50;
+    box-shadow: 0 8px 32px rgba(94, 225, 250, 0.2);
+    transform: translateY(-2px);
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-cyber-600 to-cyber-500 hover:from-cyber-500 hover:to-cyber-400 transition-all duration-300 shadow-lg shadow-cyber-600/30 hover:shadow-cyber-500/50;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold border border-cyber-700/50 hover:border-cyber-600 hover:bg-cyber-900/30 transition-all duration-300;
+  }
+  
+  .btn-neon {
+    @apply px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-neon-600 to-neon-500 hover:from-neon-500 hover:to-neon-400 text-void-950 transition-all duration-300 shadow-lg shadow-neon-600/30 hover:shadow-neon-500/50;
+  }
+  
+  /* Mobile Touch Targets */
+  @media (max-width: 768px) {
+    button, a, input, textarea, select {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    .btn-primary, .btn-secondary, .btn-neon {
+      @apply w-full justify-center;
+    }
+  }
+}
+
+@layer utilities {
+  /* Text Glow */
+  .text-glow {
+    text-shadow: 0 0 20px currentColor;
+  }
+  
+  /* Background Patterns */
+  .bg-dots {
+    background-image: radial-gradient(circle, rgba(94, 225, 250, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  
+  /* Mobile Responsive Text */
+  @media (max-width: 640px) {
+    .text-7xl { font-size: 3rem !important; }
+    .text-6xl { font-size: 2.5rem !important; }
+    .text-5xl { font-size: 2rem !important; }
+    .text-4xl { font-size: 1.75rem !important; }
+  }
+}
+
+/* Custom Animations */
+@keyframes scan-line {
+  0%, 100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.scan-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(94, 225, 250, 0.8), transparent);
+  animation: scan-line 4s ease-in-out infinite;
+  z-index: 10;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(34, 200, 239, 0.3);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: rgba(34, 200, 239, 0.3);
+  color: white;
+}
